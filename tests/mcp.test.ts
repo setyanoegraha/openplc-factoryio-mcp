@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -165,6 +165,45 @@ test('buildAndWriteScene clones baseScenePath, appends DigitalDisplay, toggles E
     }
     assert.equal(inspected.objectCount, 39)
     assert.ok(inspected.modbusBindings.some((b) => b.slot === 'NumericOutput3' && b.resolvedPin?.name === 'Counter Total'))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('buildAndWriteScene clears UseForcedValue when clearForcedValues is true', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'fio-wh-test-'))
+  try {
+    const outPath = join(dir, 'warehouse_cloned.factoryio')
+    const built = buildAndWriteScene(outPath, {
+      baseScenePath: '/home/setyanoegraha/Applications/Factory IO/Scenes/Automated Warehouse.factoryio',
+      clearForcedValues: true,
+      objects: [
+        {
+          prefabName: 'DigitalDisplay',
+          position: { x: 286, y: 10, z: 167 },
+          yaw: 0,
+          pinRenames: { '*': 'Display Slot' },
+        },
+        {
+          prefabName: 'DigitalDisplay',
+          position: { x: 286, y: 10, z: 169 },
+          yaw: 0,
+          pinRenames: { '*': 'Display Stored' },
+        },
+      ],
+      modbusBindings: [
+        { kind: 'NumericOutput', index: 0, pinName: 'Target Position' },
+        { kind: 'NumericOutput', index: 1, pinName: 'Display Slot' },
+        { kind: 'NumericOutput', index: 2, pinName: 'Display Stored' },
+        { kind: 'BitInput', index: 0, pinName: 'At Entry' },
+        { kind: 'BitOutput', index: 0, pinName: 'Emitter' },
+      ],
+      scaleFactor: 1,
+    })
+
+    assert.equal(built.bindingsCount, 5)
+    const xml = readFileSync(outPath, 'utf-8')
+    assert.equal(xml.includes('UseForcedValue="True"'), false)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

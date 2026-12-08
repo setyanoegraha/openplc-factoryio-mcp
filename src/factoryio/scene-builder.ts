@@ -26,6 +26,7 @@ export interface SceneBuildSpec {
   description?: string
   baseScenePath?: string
   emitterParts?: Record<string, boolean>
+  clearForcedValues?: boolean
   objects: SceneObjectSpec[]
   modbusBindings?: ModbusBindingSpec[]
   pointIoOffset?: {
@@ -230,6 +231,7 @@ function normalizeClonedObjectXml(
   rawObjXml: string,
   addressCounters: Map<string, number>,
   emitterParts?: Record<string, boolean>,
+  clearForcedValues?: boolean,
 ): { xml: string; pins: Array<{ tag: string; name: string; key: string }> } {
   const pins: Array<{ tag: string; name: string; key: string }> = []
   let xml = rawObjXml.replace(IO_TAG_RE, (_full, tag: string, attrs: string) => {
@@ -244,6 +246,11 @@ function normalizeClonedObjectXml(
     let updated = attrs.replace(/\bAddress="[^"]*"/, `Address="${addr}"`)
     if (!/\bAddress="/.test(updated)) updated += ` Address="${addr}"`
     if (!/\bKey="/.test(updated)) updated += ` Key="${key}"`
+    if (clearForcedValues) {
+      updated = updated
+        .replace(/\bUseForcedValue="[^"]*"/, 'UseForcedValue="False"')
+        .replace(/\bForcedValue="[^"]*"/, 'ForcedValue="False"')
+    }
     return `<${tag}${updated}/>`
   })
 
@@ -284,7 +291,7 @@ export function buildAndWriteScene(
     baseCameraXml = baseRaw.match(/<Camera\b[\s\S]*?<\/Camera>/)?.[0]
     const rawObjects = baseRaw.match(/<Object\b[\s\S]*?<\/Object>/g) ?? []
     for (const rawObj of rawObjects) {
-      const cloned = normalizeClonedObjectXml(rawObj, addressCounters, spec.emitterParts)
+      const cloned = normalizeClonedObjectXml(rawObj, addressCounters, spec.emitterParts, spec.clearForcedValues)
       objectXmlBlocks.push(`  ${cloned.xml}`)
       allPins.push(...cloned.pins)
     }

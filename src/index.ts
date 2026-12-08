@@ -462,6 +462,7 @@ server.registerTool(
       scenePath: z.string().describe('Path to .factoryio file (writes restricted to My Scenes or OPENPLC_WORKSPACE_ROOT)'),
       baseScenePath: z.string().optional().describe('Optional existing .factoryio scene to clone and extend'),
       emitterParts: z.record(z.string(), z.boolean()).optional().describe('Optional Emitter Parts flags to toggle'),
+      clearForcedValues: z.boolean().optional().describe('Reset UseForcedValue/ForcedValue to False on cloned scene pins'),
       description: z.string().optional(),
       objects: z
         .array(
@@ -516,6 +517,7 @@ server.registerTool(
         description: args.description,
         baseScenePath: safeBase,
         emitterParts: args.emitterParts,
+        clearForcedValues: args.clearForcedValues,
         objects: args.objects,
         modbusBindings: args.modbusBindings,
         pointIoOffset: args.pointIoOffset,
