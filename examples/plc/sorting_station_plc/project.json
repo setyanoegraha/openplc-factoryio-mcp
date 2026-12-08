@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "name": "sorting_station_plc",
+    "type": "plc-project"
+  },
+  "data": {
+    "dataTypes": [],
+    "globalVariableLists": [],
+    "pous": [],
+    "configuration": {
+      "resource": {
+        "tasks": [
+          {
+            "name": "task0",
+            "triggering": "Cyclic",
+            "interval": "T#20ms",
+            "priority": 1
+          }
+        ],
+        "instances": [
+          {
+            "name": "instance0",
+            "task": "task0",
+            "program": "main"
+          }
+        ],
+        "globalVariables": [
+          {
+            "name": "At_Exit",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.0",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Start_Btn",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.1",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Reset_Btn",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.2",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Stop_Btn_NC",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.3",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "EStop_NC",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.4",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Vision_Val",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW16",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Entry_Conveyor",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.0",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Stop_Blade",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.1",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Exit_Conveyor",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.2",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Sorter1_Turn",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.3",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Sorter1_Belt",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.4",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Sorter2_Turn",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.5",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Sorter2_Belt",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.6",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Sorter3_Turn",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.7",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Sorter3_Belt",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX1.0",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Start_Light",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX1.1",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Reset_Light",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX1.2",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Stop_Light",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX1.3",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Counter_1",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW0",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Counter_2",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW1",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Counter_3",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW2",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Counter_Total",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW3",
+            "documentation": "",
+            "debug": false
+          }
+        ]
+      }
+    },
+    "libraries": []
+  }
+}

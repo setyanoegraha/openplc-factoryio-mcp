@@ -1,0 +1,332 @@
+{
+  "meta": {
+    "name": "automated_warehouse_plc",
+    "type": "plc-project"
+  },
+  "data": {
+    "pous": [],
+    "dataTypes": [],
+    "libraries": [],
+    "configuration": {
+      "resource": {
+        "tasks": [
+          {
+            "name": "task0",
+            "triggering": "Cyclic",
+            "interval": "T#20ms",
+            "priority": 1
+          }
+        ],
+        "instances": [
+          {
+            "name": "instance0",
+            "program": "main",
+            "task": "task0"
+          }
+        ],
+        "globalVariables": [
+          {
+            "name": "Entry_Conveyor",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.0",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Load_Conveyor",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.1",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Unload_Conveyor",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.2",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Exit_Conveyor",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.3",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Emitter_Cmd",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.4",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Remover_Cmd",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.5",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Forks_Left",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.6",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Forks_Right",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX0.7",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Lift_Cmd",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX1.0",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Start_Light",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX1.1",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Stop_Light",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX1.2",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Reset_Light",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX1.3",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "At_Entry_NC",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.0",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "At_Load_NC",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.1",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "At_Unload_NC",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.2",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "At_Exit_NC",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.3",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Moving_X",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.4",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Moving_Z",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.5",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "At_Left",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.6",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "At_Middle",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX4.7",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "At_Right",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX5.0",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Start_Btn",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX5.1",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Stop_Btn_NC",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX5.2",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Reset_Btn",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX5.3",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "EStop_NC",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX5.4",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Auto_Mode",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX5.5",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Manual_Mode",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "%QX5.6",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Target_Pos",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW0",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Display_Slot",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW1",
+            "documentation": "",
+            "debug": false
+          },
+          {
+            "name": "Display_Stored",
+            "type": {
+              "definition": "base-type",
+              "value": "INT"
+            },
+            "location": "%QW2",
+            "documentation": "",
+            "debug": false
+          }
+        ]
+      }
+    }
+  }
+}
