@@ -9,6 +9,7 @@ Model Context Protocol (`stdio`) server enabling AI coding agents to design, com
 ### 1. Automated Warehouse (AS/RS 54-Slot Crane)
 - **Ladder Logic (62 rungs)**: Start/Stop/E-Stop (NC) safety latch, `Auto` mode (sequential Store into rack slots `1..54`), `Manual` mode (LIFO Retrieve to `Target_Pos = 55` & `Unload Conveyor` → `Exit Conveyor` → `Remover`), strict 2-phase `Moving_X`/`Moving_Z` travel handshake, `T_Emit_Cooldown` (`TOF 6s`), `CTUD` 54-slot counter, and 2 added `DigitalDisplay`s (`Display Slot`, `Display Stored`).
 - **Demo Video**: [automated_warehouse_demo.mp4](docs/media/automated_warehouse_demo.mp4) (`38s`, 1200×768 H.264)
+- **Full Ladder Diagram**: [automated_warehouse_ladder_full.png](docs/media/automated_warehouse_ladder_full.png) (all 62 rungs, `1888×16798`)
 
 ![Automated Warehouse Demo](docs/media/automated_warehouse_demo.gif)
 
@@ -19,6 +20,7 @@ Model Context Protocol (`stdio`) server enabling AI coding agents to design, com
 ### 2. Sorting Station (Color/Material Sorting + Counters)
 - **Ladder Logic (39 rungs)**: Start/Stop/E-Stop (NC) + Reset controls, `Vision_Val` range sorting (`1..3` Blue → Lane 1, `4..6` Green → Lane 2, `7..9` Metal → Lane 3), `T_Clear_Blade` (`450ms`), 3× `CTU` per-lane counters, `ADD` total counter, and 4 `DigitalDisplay`s (`Counter 1..3` + added `Counter Total`).
 - **Demo Video**: [sorting_station_demo.mp4](docs/media/sorting_station_demo.mp4) (`24s`, 1200×768 H.264)
+- **Full Ladder Diagram**: [sorting_station_ladder_full.png](docs/media/sorting_station_ladder_full.png) (all 39 rungs, `1888×6266`)
 
 ![Sorting Station Demo](docs/media/sorting_station_demo.gif)
 
@@ -30,6 +32,8 @@ Model Context Protocol (`stdio`) server enabling AI coding agents to design, com
 Generated `.ld` programs open natively in OpenPLC Editor v4.4.0 with ReactFlow layout, rungs, function blocks (`TON`, `TOF`, `CTU`, `CTUD`, `ADD`, `MOVE`, `GT`, `GE`, `LE`, `EQ`), and global/external variable bindings.
 
 ![OpenPLC Editor Ladder GUI](docs/media/openplc_ladder_overview.png)
+
+- Full captures: [Automated Warehouse Full Ladder (62 rungs)](docs/media/automated_warehouse_ladder_full.png) · [Sorting Station Full Ladder (39 rungs)](docs/media/sorting_station_ladder_full.png)
 
 ---
 
