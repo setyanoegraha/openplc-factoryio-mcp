@@ -135,6 +135,16 @@ Copy `.env.example` and register the `stdio` server in your MCP client config:
 
 > Security note: Credentials (`OPENPLC_USER`, `OPENPLC_PASSWORD`) are passed strictly via child-process environment variables to `openplc-cli`, never via CLI `--credentials` flags or shell interpolation.
 
+### Why OpenPLC Runtime v4 Docker (vs Built-in Simulator)?
+- **Built-in `OpenPLC Simulator`** runs **in-process** inside OpenPLC Editor/CLI (`openplc-cli simulate`), lacks the `:8443` HTTPS Runtime API (`upload`, `START`/`STOP`, runtime debug), and on Linux a non-root desktop process cannot bind privileged Modbus TCP port `502` (`< 1024`) by default.
+- **OpenPLC Runtime v4** (`ghcr.io/autonomy-logic/openplc-runtime:latest`) runs persistently in the background, exposes HTTPS `:8443` + Modbus TCP `:502` (`0.0.0.0:502->502/tcp`) for Factory I/O even when the Editor is closed, and uses `--cap-add=SYS_NICE --cap-add=SYS_RESOURCE` for real-time scan cycles.
+- **Docker is not strictly mandatory**: any reachable OpenPLC Runtime v4 (e.g., native Linux install or another host/VM) works by pointing `OPENPLC_RUNTIME_HOST` and Factory I/O `ModbusTCPClient` to that host.
+
+### MCP Client & Harness Compatibility
+- Built on standard `@modelcontextprotocol/sdk` `StdioServerTransport` (`node dist/index.js`) with no client-specific lock-in. Any MCP client supporting `stdio` servers (`Antigravity / agy`, `OpenCode`, `oh-my-pi / omp`, `Claude Code`, `Cursor`, etc.) can connect using its `stdio` config format and `.env` overrides (`OPENPLC_WORKSPACE_ROOT`, `FACTORYIO_PREFIX_DOCS`, `OPENPLC_CLI_BIN`, `FACTORYIO_DIR`).
+- **Multimodal & Resources notes**: `factoryio_screenshot` returns `image/png` (`type: "image"`), which requires vision support; the other 10 text/JSON tools work on text-only clients. Clients that ignore MCP `resources` still work normally via `openplc_io_contract` and `factoryio_catalog`.
+- **Tested scope**: Live E2E has been verified on **Linux x86_64 (X11)** with **Antigravity (`agy`)**; other harnesses (`opencode`, `omp`) and Windows hosts are not yet live-tested.
+
 ---
 
 ## Repository Structure
